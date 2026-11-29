@@ -1,52 +1,65 @@
-# Gwadar Port Infrastructure Assessment
+# Gwadar GEOINT: open-source change assessment
 
-A self-learning GIS project that uses free Sentinel-2 imagery to assess how critical infrastructure at Gwadar port, Pakistan, has changed over roughly the past two years (late 2024 to late 2026).
+A self-learning GIS project. It uses free Sentinel-2 imagery (10 m) and public reporting to assess how critical infrastructure around Gwadar, Pakistan, changed between Nov 2024 and Nov 2026. The results are written up intelligence-report style: key judgements, confidence levels, guesses marked, limits stated.
 
-## Goals
+The findings are published as a static website (see [Website](#website)).
 
-1. Learn an end-to-end remote sensing workflow with open data and open-source Python tools.
-2. Map the port's key infrastructure: berths and quays, breakwaters, container and storage yards, roads, the airport area and nearby industrial zones.
-3. Detect and measure change over time, such as new construction, land reclamation, shoreline change and vegetation loss, using spectral indices (NDVI, NDWI, NDBI) and image differencing.
-4. Write up findings as short reports with maps and figures.
+## The studies
 
-## Data
+| Folder | Question | Report |
+|---|---|---|
+| [`scene-finder/`](scene-finder/) | Which Sentinel-2 scenes over Gwadar are clear enough to use? Downloads one small clip per quarter. | [README](scene-finder/README.md) |
+| [`change-detection/`](change-detection/) | Did Gwadar port grow or change? | [FINDINGS](change-detection/FINDINGS.md) |
+| [`naval-facilities/`](naval-facilities/) | What changed at publicly reported naval sites (Koh-e-Batil / PNS Akram, Jiwani)? | [FINDINGS](naval-facilities/FINDINGS.md) |
+| [`military-facilities/`](military-facilities/) | What do open sources support about military facilities, and were warships at the main quay in May 2025? | [FINDINGS](military-facilities/FINDINGS.md) |
 
-- **Sentinel-2 L2A** surface reflectance (10 m), from the Copernicus Data Space Ecosystem or Microsoft Planetary Computer via STAC.
-- **Area of interest** polygon in `data/aoi/` (GeoJSON).
-- Optional context: OpenStreetMap features, Copernicus DEM.
+Each folder's README explains every step simply. Its FINDINGS.md is the report.
 
-Raw imagery is large and is not committed to git. See `.gitignore`.
+## Run it
 
-## Folder structure
+Python 3.11 or later. From the repository root:
 
 ```
-data/
-  aoi/         Area-of-interest boundaries (committed)
-  raw/         Downloaded scenes (not committed)
-  interim/     Clipped, cloud-masked intermediates (not committed)
-  processed/   Final rasters and vectors for analysis (not committed)
-notebooks/     Numbered Jupyter notebooks, one step each
-reports/       Write-ups; reports/figures/ for exported maps and charts
-src/gwadar/    Reusable Python helpers used by the notebooks
+python -m venv .venv
+.venv\Scripts\activate            # Windows; on Linux/macOS: source .venv/bin/activate
+pip install rasterio numpy pillow scipy matplotlib markdown
+
+python scene-finder\find_scenes.py
+python scene-finder\download_clips.py
+python change-detection\change_detection.py
+python naval-facilities\get_jiwani_clips.py
+python naval-facilities\site_change.py
+python naval-facilities\site_chips.py
+python military-facilities\may2025_berth.py
+python military-facilities\may2025_quay_zoom.py
+python military-facilities\may2025_compare.py
+python military-facilities\may2025_alongside.py
 ```
 
-## Getting started
+No account or API key is needed. Imagery comes from the public Earth Search STAC catalogue on AWS. The downloaded GeoTIFFs are not committed; the scripts re-create them. The figures and tables in each `output/` folder are committed, so the website builds without downloading anything.
 
-```bash
-conda env create -f environment.yml
-conda activate gwadar-gis
-jupyter lab
+## Website
+
+`site/build.py` turns each study's FINDINGS.md and README.md into a web page, copies its figures, and adds an overview page with a map of every site. The output goes to `_site/`.
+
+```
+pip install markdown
+python site/build.py
+python -m http.server -d _site 8000      # then open http://localhost:8000
 ```
 
-## Suggested notebook sequence
+**Deploying.** `.github/workflows/pages.yml` builds the site and publishes it to GitHub Pages on every push to `main`. It needs a one-time setting: Settings → Pages → Source: **GitHub Actions**. The site will then be at `https://pponetwothree.github.io/gis_pak/`. `_site/` is plain static HTML, so it can also be uploaded to Netlify, Cloudflare Pages or any web host.
 
-1. `01_define_aoi.ipynb`: draw and save the port AOI
-2. `02_search_and_download.ipynb`: query Sentinel-2 scenes with low cloud cover
-3. `03_preprocess.ipynb`: clip, cloud-mask and build seasonal composites
-4. `04_indices.ipynb`: compute NDVI, NDWI and NDBI
-5. `05_change_detection.ipynb`: compare composites across dates
-6. `06_infrastructure_mapping.ipynb`: digitise and classify features
+## Scaffold for later notebook work
+
+`data/` (with the area-of-interest polygon in `data/aoi/`), `notebooks/`, `reports/`, `src/gwadar/` and `environment.yml` are from the original project scaffold, kept for a planned notebook-based version.
+
+## Ground rules
+
+- Sites come only from public reporting, with citations. Where a source gives no location, the site is not searched for in imagery.
+- Judgements stay within what 10 m pixels can show. Each one carries a confidence level (High, Moderate, Low), and interpretations beyond the pixels are marked *(guess)*.
+- Nothing has been verified on the ground or in higher-resolution imagery.
 
 ## Licence
 
-Code: MIT. Sentinel-2 data: Copernicus open data licence (attribute "Contains modified Copernicus Sentinel data [year]").
+Code: MIT. Sentinel-2 data: Copernicus open data licence. Contains modified Copernicus Sentinel data 2024–2026.

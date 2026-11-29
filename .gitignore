@@ -9,3 +9,15 @@ data/processed/*
 .ipynb_checkpoints/
 __pycache__/
 .env
+
+# Downloaded Sentinel-2 clips: large and re-creatable with the download scripts
+scene-finder/imagery/*.png
+naval-facilities/imagery/*.png
+military-facilities/imagery_may2025/
+
+# Built website (made by site/build.py, published by GitHub Actions)
+_site/
+
+# Local Python environment
+.venv/
+/output/
