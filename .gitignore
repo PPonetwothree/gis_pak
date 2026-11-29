@@ -1,0 +1,11 @@
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+*.tif
+*.tiff
+*.jp2
+*.SAFE/
+.ipynb_checkpoints/
+__pycache__/
+.env

@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Gwadar port AOI (approximate, refine in notebook 01)"},"geometry":{"type":"Polygon","coordinates":[[[62.28,25.08],[62.42,25.08],[62.42,25.16],[62.28,25.16],[62.28,25.08]]]}}]}

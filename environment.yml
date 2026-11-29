@@ -1,0 +1,27 @@
+name: gwadar-gis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - geopandas
+  - shapely
+  - pyproj
+  - rasterio
+  - rioxarray
+  - xarray
+  - dask
+  - pystac-client
+  - planetary-computer
+  - stackstac
+  - odc-stac
+  - scikit-image
+  - scikit-learn
+  - matplotlib
+  - folium
+  - leafmap
+  - osmnx
+  - jupyterlab
+  - ipykernel
+  - pip
