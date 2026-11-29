@@ -1,0 +1,10 @@
+date,scene_id,cloud_pct,port_cloud_pct,box_coverage_pct,quarter,why,geotiff,preview
+2024-11-12,S2B_41RMH_20241112_0_L2A,0.01,0.0,100.0,2024-Q4,tied lowest cloud with 1 other date(s); nearest to mid-quarter 2024-11-16,gwadar_2024-11-12_B2348.tif,gwadar_2024-11-12_rgb.png
+2025-02-12,S2C_41RMH_20250212_0_L2A,0.01,0.0,100.0,2025-Q1,best of the rest after skipping 2025-01-28 (port box mostly empty),gwadar_2025-02-12_B2348.tif,gwadar_2025-02-12_rgb.png
+2025-04-01,S2B_41RMH_20250401_0_L2A,0.01,0.0,100.0,2025-Q2,lowest cloud of 23 scenes,gwadar_2025-04-01_B2348.tif,gwadar_2025-04-01_rgb.png
+2025-09-05,S2B_41RMH_20250905_0_L2A,9.93,3.0,100.0,2025-Q3,lowest cloud of 5 scenes,gwadar_2025-09-05_B2348.tif,gwadar_2025-09-05_rgb.png
+2025-11-19,S2C_41RMH_20251119_0_L2A,0.0,0.0,100.0,2025-Q4,tied lowest cloud with 4 other date(s); nearest to mid-quarter 2025-11-16,gwadar_2025-11-19_B2348.tif,gwadar_2025-11-19_rgb.png
+2026-02-20,S2C_41RMH_20260220_0_L2A,0.0,0.0,100.0,2026-Q1,lowest cloud of 22 scenes,gwadar_2026-02-20_B2348.tif,gwadar_2026-02-20_rgb.png
+2026-04-08,S2C_41RMH_20260408_0_L2A,0.07,0.3,100.0,2026-Q2,lowest cloud of 20 scenes,gwadar_2026-04-08_B2348.tif,gwadar_2026-04-08_rgb.png
+2026-09-23,S2B_41RMH_20260923_0_L2A,0.13,0.5,100.0,2026-Q3,lowest cloud of 8 scenes,gwadar_2026-09-23_B2348.tif,gwadar_2026-09-23_rgb.png
+2026-11-16,S2A_41RMH_20261116_0_L2A,0.0,0.1,100.0,2026-Q4,tied lowest cloud with 2 other date(s); nearest to mid-quarter 2026-11-16,gwadar_2026-11-16_B2348.tif,gwadar_2026-11-16_rgb.png

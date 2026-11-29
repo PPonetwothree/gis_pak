@@ -1,0 +1,5 @@
+# find_scenes.py needs nothing beyond the Python standard library.
+# download_clips.py needs these (tested versions, Python 3.14):
+rasterio==1.5.2
+numpy==2.5.5
+pillow==13.0.0
