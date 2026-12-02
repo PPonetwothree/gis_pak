@@ -12,6 +12,7 @@ The findings are published as a static website (see [Website](#website)).
 | [`change-detection/`](change-detection/) | Did Gwadar port grow or change? | [FINDINGS](change-detection/FINDINGS.md) |
 | [`naval-facilities/`](naval-facilities/) | What changed at publicly reported naval sites (Koh-e-Batil / PNS Akram, Jiwani)? | [FINDINGS](naval-facilities/FINDINGS.md) |
 | [`military-facilities/`](military-facilities/) | What do open sources support about military facilities, and were warships at the main quay in May 2025? | [FINDINGS](military-facilities/FINDINGS.md) |
+| [`infrastructure-assessment/`](infrastructure-assessment/) | Did the port, airports and roads change, how busy is the port (vessel index over ~350 passes), and where are the chokepoints? | [Report](infrastructure-assessment/report/index.html) |
 
 Each folder's README explains every step simply. Its FINDINGS.md is the report.
 

@@ -1,0 +1,149 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.338,
+     25.11
+    ]
+   },
+   "properties": {
+    "name": "Gwadar Port multipurpose terminal (wharf + yard)",
+    "category": "port",
+    "basis": "Imagery: quay, cranes, container yard; matches published port location",
+    "confidence": "high"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.352,
+     25.107
+    ]
+   },
+   "properties": {
+    "name": "Reclaimed land / port expansion area",
+    "category": "port",
+    "basis": "Imagery: bright levelled fill east of terminal",
+    "confidence": "moderate"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.3355,
+     25.128
+    ]
+   },
+   "properties": {
+    "name": "Northern breakwater / jetty",
+    "category": "port",
+    "basis": "Imagery: curved structure north of terminal basin",
+    "confidence": "high"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.3235,
+     25.131
+    ]
+   },
+   "properties": {
+    "name": "Isthmus chokepoint (~1 km wide)",
+    "category": "chokepoint",
+    "basis": "Measured from NDWI water mask, 2026-11-14",
+    "confidence": "high"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.3,
+     25.1
+    ]
+   },
+   "properties": {
+    "name": "Gwadar old town / Koh-e-Batil headland",
+    "category": "urban",
+    "basis": "Imagery",
+    "confidence": "high"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.329,
+     25.233
+    ]
+   },
+   "properties": {
+    "name": "Old Gwadar airport (OPGD)",
+    "category": "airport",
+    "basis": "Imagery runway; published coordinates",
+    "confidence": "high"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.327,
+     25.245
+    ]
+   },
+   "properties": {
+    "name": "Roundabout N of old airport (existing; resurfaced?)",
+    "category": "road",
+    "basis": "Flagged by change detection C012; visual check shows it already existed in 2024",
+    "confidence": "low"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.501,
+     25.2975
+    ]
+   },
+   "properties": {
+    "name": "New Gwadar International Airport (NGIA)",
+    "category": "airport",
+    "basis": "Imagery runway 3.6-3.9 km; published coordinates 25\u00b017'51\"N 62\u00b030'03\"E",
+    "confidence": "high"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.462,
+     25.228
+    ]
+   },
+   "properties": {
+    "name": "East Bay harbour settlement",
+    "category": "port",
+    "basis": "Imagery: small harbour with breakwaters; name not confirmed (possibly Sur Bandar)",
+    "confidence": "low"
+   }
+  }
+ ]
+}
