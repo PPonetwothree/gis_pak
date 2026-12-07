@@ -1,0 +1,289 @@
+<title>Gwadar Infrastructure Assessment</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: single reading column of a finished intelligence product; figures break wider than the text. */
+:root {
+  --paper: #f4f5f2;
+  --sheet: #fbfbf9;
+  --ink: #18212b;
+  --muted: #57616b;
+  --rule: #d5d9d6;
+  --sea: #0d6b73;
+  --sea-soft: #dcecec;
+  --amber: #8a5a00;
+  --amber-soft: #f6e9cf;
+  --grey-bar: #b9c0c4;
+  --ship: #0d6b73;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0f1418; --sheet: #151b20; --ink: #e3e7ea; --muted: #9aa5ad; --rule: #2a333a;
+  --sea: #5cc2c9; --sea-soft: #16363a; --amber: #e3b25c; --amber-soft: #3a2e17;
+  --grey-bar: #4b565e; --ship: #5cc2c9; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #0f1418; --sheet: #151b20; --ink: #e3e7ea; --muted: #9aa5ad; --rule: #2a333a;
+  --sea: #5cc2c9; --sea-soft: #16363a; --amber: #e3b25c; --amber-soft: #3a2e17;
+  --grey-bar: #4b565e; --ship: #5cc2c9; color-scheme: dark; }
+
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.banner { font: 500 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; text-align: center;
+  padding: .7rem 0; color: var(--sea); border-bottom: 1px solid var(--rule); }
+header.doc { padding: 2.4rem 0 1.6rem; display: grid; gap: .8rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; font: 400 13px/1.4 var(--f-mono); color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 500; }
+h1 { font: 600 clamp(2rem, 5vw, 3.1rem)/1.05 var(--f-display); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font: 600 1.45rem/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1.05rem/1.3 var(--f-body); margin: 0; }
+p { margin: 0; }
+.prose { max-width: 66ch; display: grid; gap: .9rem; }
+section { padding: 2.2rem 0; border-top: 1px solid var(--rule); display: grid; gap: 1.2rem; }
+.label { font: 500 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.bluf { background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--sea);
+  padding: 1.3rem 1.4rem; display: grid; gap: .7rem; }
+.bluf p { font-size: 1.08rem; max-width: 70ch; }
+.kj { display: grid; gap: 1.1rem; counter-reset: kj; }
+.kj article { display: grid; grid-template-columns: 3.2rem 1fr; gap: .2rem 1rem; }
+.kj article::before { counter-increment: kj; content: "KJ" counter(kj); grid-row: span 3;
+  font: 600 1rem/1.6 var(--f-mono); color: var(--sea); }
+.kj article > * { min-width: 0; }
+.conf { justify-self: start; font: 500 11.5px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase;
+  padding: .35rem .55rem; border-radius: 3px; }
+.conf.high { background: var(--sea-soft); color: var(--sea); }
+.conf.mod { background: var(--amber-soft); color: var(--amber); }
+.conf.low { background: transparent; color: var(--muted); border: 1px solid var(--rule); }
+.basis { color: var(--muted); font-size: .94rem; max-width: 70ch; }
+figure { margin: 0; display: grid; gap: .55rem; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: var(--sheet); }
+figcaption { font-size: .88rem; color: var(--muted); max-width: 80ch; }
+figcaption b { color: var(--ink); font-weight: 600; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; align-items: start; }
+.two > * { min-width: 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 620px; }
+th, td { text-align: left; padding: .55rem .7rem .55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 11.5px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td.num, .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chart { background: var(--sheet); border: 1px solid var(--rule); padding: 1rem 1rem .6rem; display: grid; gap: .6rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: .45rem; }
+.sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.sw.bar { background: var(--grey-bar); }
+.sw.dot { background: var(--ship); border-radius: 50%; }
+.svgwrap { overflow-x: auto; position: relative; }
+svg text { fill: var(--muted); font: 400 11px var(--f-mono); }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font: 400 12px/1.4 var(--f-mono);
+  padding: .4rem .55rem; border-radius: 3px; white-space: nowrap; }
+ol.lessons, ul.plain { margin: 0; padding-left: 1.2rem; display: grid; gap: .55rem; max-width: 72ch; }
+.sources { font-size: .9rem; display: grid; gap: .35rem; }
+.sources a { color: var(--sea); }
+a:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+code { font-family: var(--f-mono); font-size: .88em; }
+@media (max-width: 520px) { .kj article { grid-template-columns: 1fr; } .kj article::before { grid-row: auto; } }
+</style>
+
+<div class="banner">Open source · Training product · Not an official assessment</div>
+<div class="wrap">
+  <header class="doc">
+    <span class="label">GEOINT infrastructure assessment</span>
+    <h1>Gwadar: a finished port that imagery shows standing still</h1>
+    <div class="meta">
+      <span>Area <b>Gwadar, Balochistan, Pakistan · 25.12°N 62.33°E</b></span>
+      <span>Period <b>Nov 2024 – Nov 2026</b></span>
+      <span>Imagery <b>Sentinel-2 L2A, tile 41RMH, 10 m</b></span>
+      <span>Prepared <b>29 Nov 2026</b></span>
+    </div>
+  </header>
+
+  <div class="bluf">
+    <span class="label">Bottom line up front</span>
+    <p>Between November 2024 and November 2026 the main infrastructure at Gwadar did not change in any way visible at 10 m resolution. The port terminal, its reclaimed yard and the new international airport all look the same at both ends of the period. In 79 usable satellite passes we found no large ship at the commercial wharf and only four vessel sightings in total. That fits reporting of very low cargo volumes. The port and old town also depend on one road corridor across an isthmus about 1 km wide, which is the main structural vulnerability.</p>
+  </div>
+
+  <section>
+    <h2>Key judgments</h2>
+    <div class="kj">
+      <article>
+        <h3>The port's physical footprint has not grown over the two years.</h3>
+        <span class="conf mod">Moderate confidence</span>
+        <p class="basis">No new berths, breakwaters, land reclamation or yard surfacing appear between 19 Nov 2024 and 14 Nov 2026. Automated change detection over the whole 1,200 km² area found no confirmed construction: every one of the top candidates we checked was seasonal water, vegetation, shadow or surface tone. Small works (buildings, fit-out, equipment) are below what 10 m pixels can show, so they cannot be ruled out.</p>
+      </article>
+      <article>
+        <h3>Large-ship activity at the commercial wharf was low.</h3>
+        <span class="conf low">Low confidence</span>
+        <p class="basis">In 79 cloud-free passes, the detector plus analyst checks found 3 ships under way in the approaches and one group of small craft at the northern breakwater. No ship of 100 m or more was seen at the wharf. Reporting puts 2025 throughput at about 8,300 containers, which is only a few feeder calls a month, so this is consistent. Confidence is low for two reasons. At 10 m, a ship moored against the quay can blend into it. And there are no usable passes in March–April 2026, when reporting claims a jump to about 11,000 containers in a single month.</p>
+      </article>
+      <article>
+        <h3>New Gwadar International Airport is built and unchanged since late 2024.</h3>
+        <span class="conf high">High confidence</span>
+        <p class="basis">The runway (measured at about 3.6–3.9 km from imagery), taxiway, apron and terminal are all present on 19 Nov 2024 and look the same on 14 Nov 2026, apart from minor access-road work at the north-west corner. Aircraft and traffic levels cannot be seen at this resolution.</p>
+      </article>
+      <article>
+        <h3>All land access to the port and old town runs through one narrow isthmus.</h3>
+        <span class="conf high">High confidence</span>
+        <p class="basis">From the water mask, the neck is 0.93–1.05 km wide over about 2 km (25.124–25.140°N). It carries the Eastbay Expressway and the town's main streets. Any blockage, attack or flooding there cuts the port off from the hinterland by road. Open reporting adds two further dependencies: the city is not on the national grid (it imports power from Iran), and its water comes from desalination, where reported capacity figures conflict. The March 2024 armed attack on the Gwadar Port Authority complex shows the area is a target.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Area overview</h2>
+    <figure>
+      <img src="figures/overview.jpg" alt="True-colour Sentinel-2 image of Gwadar with labelled sites: port terminal, reclaimed land, breakwater, isthmus chokepoint, old town, old airport, roundabout, new international airport and an East Bay harbour settlement." loading="lazy">
+      <figcaption><b>Located sites, 14 Nov 2026.</b> Blue: port facilities. Orange: airports. Red: chokepoint. Positions were checked on imagery. The East Bay harbour settlement has not been confidently identified (possibly Sur Bandar). Positions with basis and confidence are in <code>data/sites.geojson</code>.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Infrastructure, before and after</h2>
+    <figure>
+      <img src="figures/port_compare.jpg" alt="Gwadar port terminal on 19 November 2024 and 14 November 2026 side by side, showing no visible change to the wharf, yard or reclaimed land." loading="lazy">
+      <figcaption><b>Port terminal.</b> Wharf, finger pier, container yard and the bright reclaimed area to the east look the same on both dates. The dredged approach channel shows as a darker band in the bay.</figcaption>
+    </figure>
+    <div class="two">
+      <figure>
+        <img src="figures/ngia_compare.jpg" alt="New Gwadar International Airport on both dates; runway, apron and terminal unchanged." loading="lazy">
+        <figcaption><b>New Gwadar International Airport</b> (25.2975°N 62.501°E). Complete in 2024; no expansion by 2026.</figcaption>
+      </figure>
+      <figure>
+        <img src="figures/old_airport_compare.jpg" alt="Old Gwadar airport area on both dates with a roundabout circled that is present in both." loading="lazy">
+        <figcaption><b>Old airport area.</b> The runway appears less used. A roundabout flagged as "new" by change detection is visible in 2024 as well.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Vessel observations</h2>
+    <div class="prose">
+      <p>Ships are bright in near-infrared against dark water, so each clear pass is a snapshot of port activity. We read the port window from all 351 archived scenes, threw out scenes with cloud, haze or plankton bloom, and checked every hull of 100 m or more by eye.</p>
+    </div>
+    <div class="chart">
+      <div class="label">Usable passes and verified vessel sightings per month</div>
+      <div class="legend"><span><i class="sw bar"></i>Usable passes</span><span><i class="sw dot"></i>Verified vessel sighting</span></div>
+      <div class="svgwrap" id="chart"></div>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Date</th><th>Position</th><th>Length</th><th>Analyst call</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2025-01-11</td><td class="num">25.084°N 62.382°E</td><td class="num">≈120 m</td><td>Ship under way, wake visible, south of headland</td></tr>
+          <tr><td class="num">2025-03-24</td><td class="num">25.132°N 62.341°E</td><td class="num">≈120 m</td><td>Ship under way in the inner bay</td></tr>
+          <tr><td class="num">2026-05-13</td><td class="num">25.123°N 62.334°E</td><td class="num">≈280 m (group)</td><td>Several small craft moored along the northern breakwater</td></tr>
+          <tr><td class="num">2026-11-17</td><td class="num">25.095°N 62.408°E</td><td class="num">≈110 m</td><td>Ship under way, wake visible, east of terminal</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="figures/ship_gallery.jpg" alt="Grid of 20 false-colour image chips of automated detections; four outlined in green are real vessels, the others are clouds, algae lines and shoreline." loading="lazy">
+      <figcaption><b>Every large-hull detection, checked.</b> False colour: near-infrared in red, green in green and blue. Green frames mark the 4 real vessels. The other 16 were 9 clouds, 5 floating algae lines (red streaks) and 2 shoreline edges, which shows why automated hits need an analyst.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The isthmus chokepoint</h2>
+    <div class="two">
+      <figure>
+        <img src="figures/isthmus.jpg" alt="Gwadar isthmus with two red arrows marking a land width of about one kilometre between West Bay and East Bay." loading="lazy">
+        <figcaption><b>The neck between West and East Bay</b>, 14 Nov 2026. The width is measured shore to shore on the NDWI water mask.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Gwadar's old town and port sit on a hammerhead peninsula. It is joined to the mainland by a sandy neck 0.93–1.05 km wide for about 2 km. The Eastbay Expressway runs along the neck's east shore, and the town's main streets fill the rest.</p>
+        <p>This makes it a single-corridor dependency. Disruption on the neck, from a security incident, protest blockade or storm surge, would stop road movement between the port and the Makran Coastal Highway. No second land route exists.</p>
+        <p>A full network analysis would need the road graph from OpenStreetMap. That data source was blocked in this environment, so the finding here rests on geography alone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Method and limits</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Step</th><th>Method</th><th>Main limitation</th></tr></thead>
+        <tbody>
+          <tr><td>Imagery</td><td>Sentinel-2 L2A, 5 dates for change work; all 351 passes for vessels</td><td>10 m pixels: nothing smaller than about 20 m is reliable</td></tr>
+          <tr><td>Change detection</td><td>Change-vector analysis on 5 bands, mean + 3σ threshold, 1 ha minimum</td><td>Dominated by seasonal water, vegetation and shadow; needs visual checks</td></tr>
+          <tr><td>Vessels</td><td>Median background, local contrast, 50 m shore buffer, haze check, ≥100 m hulls checked by eye</td><td>Ships against the quay can merge with it; monsoon months are mostly unusable</td></tr>
+          <tr><td>Context</td><td>Open reporting (news, think-tank, encyclopaedia)</td><td>Sources conflict on throughput, desalination capacity and airport opening date</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="figures/change_pitfalls.jpg" alt="Three pairs of before and after chips: a hill shadow mistaken for water, a seasonal pond that dried out, and a roundabout that existed on both dates." loading="lazy">
+      <figcaption><b>Why automated hits get checked.</b> All three looked like change to the algorithm. None is new infrastructure.</figcaption>
+    </figure>
+    <h3>Gaps and next collection</h3>
+    <ul class="plain">
+      <li>Sentinel-1 radar sees through haze and cloud, so it would fill the May–September and March–April 2026 gaps in the vessel record.</li>
+      <li>AIS ship-tracking data would test the imagery-based vessel index directly.</li>
+      <li>The OpenStreetMap road graph would allow a proper route and single-point-of-failure analysis.</li>
+      <li>GDELT or ACLED event data would add a mapped security-incident layer.</li>
+      <li>Sub-metre commercial imagery would show buildings, cranes and ships at berth.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <div class="sources">
+      <span>Imagery: Copernicus Sentinel-2 data 2024–2026 (ESA), via the AWS Open Data <code>sentinel-cogs</code> archive (Element 84).</span>
+      <a href="https://en.wikipedia.com/wiki/New_Gwadar_International_Airport">New Gwadar International Airport (Wikipedia)</a>
+      <a href="https://rsis.edu.sg/rsis-publication/rsis/new-gwadar-international-airport-another-china-built-white-elephant/">RSIS, “New Gwadar International Airport: another China-built white elephant?” (Feb 2025)</a>
+      <a href="https://asiatimes.com/2026/07/gwadars-missing-cargo-and-fast-closing-window/">Asia Times, “Gwadar’s missing cargo and fast-closing window” (Jul 2026)</a>
+      <a href="https://asiatimes.com/2026/05/gwadars-moment-has-finally-arrived-in-pakistan/">Asia Times, “Gwadar’s moment has finally arrived” (May 2026)</a>
+      <a href="https://en.wikipedia.org/wiki/Gwadar_Eastbay_Expressway">Gwadar Eastbay Expressway (Wikipedia)</a>
+      <a href="https://en.wikipedia.org/wiki/2024_Gwadar_attack">2024 Gwadar attack (Wikipedia)</a>
+      <a href="https://pakera.pk/check-gwadar-cpec-projects-airport-water-port-status-pakistan/">Pakera, “Gwadar CPEC projects: airport, water and port status”</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const data = [["2024-12",6,0],["2025-01",9,1],["2025-02",4,0],["2025-03",6,1],["2025-04",2,0],["2025-05",0,0],["2025-06",0,0],["2025-07",0,0],["2025-08",1,0],["2025-09",0,0],["2025-10",8,0],["2025-11",12,0],["2025-12",6,0],["2026-01",5,0],["2026-02",4,0],["2026-03",0,0],["2026-04",0,0],["2026-05",2,1],["2026-06",0,0],["2026-07",0,0],["2026-08",0,0],["2026-09",0,0],["2026-10",7,0],["2026-11",7,1]];
+  const host = document.getElementById("chart");
+  const W = 900, H = 240, L = 34, R = 10, T = 14, B = 38;
+  const max = 12, step = (W - L - R) / data.length, bw = step - 6;
+  const y = v => T + (H - T - B) * (1 - v / max);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", "100%"); svg.style.minWidth = "620px"; svg.style.display = "block";
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Bar chart of usable Sentinel-2 passes per month from December 2024 to November 2026, with four months marked as having a verified vessel sighting.");
+  const el = (n, a) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+  [0, 4, 8, 12].forEach(v => {
+    el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--rule)", "stroke-width": 1 });
+    el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }).textContent = v;
+  });
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; host.appendChild(tip);
+  data.forEach(([m, clear, ships], i) => {
+    const x = L + i * step + 3;
+    if (clear > 0) {
+      const h = y(0) - y(clear);
+      el("path", { d: `M${x},${y(0)} V${y(clear) + 3} q0,-3 3,-3 H${x + bw - 3} q3,0 3,3 V${y(0)} Z`, fill: "var(--grey-bar)" });
+    } else {
+      el("line", { x1: x + 2, x2: x + bw - 2, y1: y(0) - 1, y2: y(0) - 1, stroke: "var(--grey-bar)", "stroke-width": 2, "stroke-dasharray": "2 3" });
+    }
+    if (ships) el("circle", { cx: x + bw / 2, cy: y(clear) - 10, r: 5, fill: "var(--ship)", stroke: "var(--sheet)", "stroke-width": 2 });
+    const [yy, mm] = m.split("-");
+    if (mm === "01" || i === 0) el("text", { x: x, y: H - 8 }).textContent = yy;
+    el("text", { x: x + bw / 2, y: H - 22, "text-anchor": "middle" }).textContent = "JFMAMJJASOND"[+mm - 1];
+    const hit = el("rect", { x: L + i * step, y: T, width: step, height: H - T - B, fill: "transparent" });
+    const label = new Date(+yy, +mm - 1, 1).toLocaleString("en-GB", { month: "short", year: "numeric" });
+    hit.addEventListener("mouseenter", () => {
+      tip.textContent = `${label} · ${clear} usable pass${clear === 1 ? "" : "es"}${ships ? " · 1 vessel sighting" : ""}`;
+      tip.hidden = false;
+      const r = host.getBoundingClientRect(), b = hit.getBoundingClientRect();
+      tip.style.left = Math.min(b.left - r.left + host.scrollLeft, host.scrollWidth - 230) + "px";
+      tip.style.top = "0px";
+    });
+    hit.addEventListener("mouseleave", () => { tip.hidden = true; });
+  });
+  el("text", { x: L, y: T - 2 }).textContent = "";
+  host.appendChild(svg);
+})();
+</script>
