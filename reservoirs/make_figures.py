@@ -23,6 +23,7 @@ from rasterio.warp import transform as warp_xy  # noqa: E402
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
 from pakgeoint import s2, sites  # noqa: E402
+import water_area  # noqa: E402
 
 OUT = HERE / "output"
 COLORS = {"tarbela": "#1f6fb4", "mangla": "#d1772b"}
@@ -108,7 +109,8 @@ def fig_frequency(site):
     cb.set_label(f"Share of {int(f['n'])} clear dates the pixel was water")
     ax.set_xlabel("km east (UTM 43N)")
     ax.set_ylabel("km north")
-    ax.set_title(f"{site['name']}: yellow = always water, purple = the drawdown zone", loc="left", fontsize=10)
+    ax.set_title(f"{site['name']}: dark = water on almost every date,\n"
+                 "green to yellow = flooded only when the lake is high (the drawdown zone)", loc="left", fontsize=10)
     fig.tight_layout()
     fig.savefig(OUT / f"03_{site['id']}_frequency.png", dpi=110)
     plt.close(fig)
@@ -121,21 +123,53 @@ def rgb(site, day, res=40):
     return np.dstack([b["B04"], b["B03"], b["B02"]]).astype("float32"), tr
 
 
+def clearest(site, days):
+    """Of several dates, the one with the least cloud over the whole box (for display)."""
+    def bad(d):
+        z = np.load(HERE / "data" / "raw" / site["id"] / f"{d}.npz")
+        return np.isin(z["scl"], s2.SCL_BAD).mean()
+    return min(days, key=bad)
+
+
+def waterline(site, day):
+    z = np.load(HERE / "data" / "raw" / site["id"] / f"{day}.npz")
+    f = np.load(HERE / "data" / f"frequency_{site['id']}.npz")
+    rows = {r["date"]: r for r in csv.DictReader(open(OUT / f"water_area_{site['id']}.csv"))}
+    t = int(round(float(rows[day]["threshold"]) * 100))
+    return water_area.water_of(z["mndwi"], t) & f["mask"], f["mask"], Affine(*z["transform"])
+
+
 def fig_low_high(site):
     ser = series(site["id"])
     lo = min(ser, key=lambda t: t[1])
-    hi = max(ser, key=lambda t: t[1])
+    top = max(a for _, a in ser)
+    hi_day = clearest(site, [str(d) for d, a in ser if a >= 0.98 * top])
+    hi = next(t for t in ser if str(t[0]) == hi_day)
     imgs = [(str(d), a, *rgb(site, str(d))) for d, a in (lo, hi)]
     top = np.percentile(np.concatenate([i[2][i[2] > 0] for i in imgs]), 99)
     fig, axs = plt.subplots(1, 2, figsize=(13, 6.5 * imgs[0][2].shape[0] / imgs[0][2].shape[1] + 0.8))
     for ax, (d, a, im, tr) in zip(axs, imgs):
         ax.imshow(np.clip(im / top, 0, 1) ** 0.8, extent=extent(tr, im.shape[:2]))
+        water, mask, wtr = waterline(site, d)
+        ex = extent(wtr, water.shape)
+        ax.contour(water[::-1], [0.5], colors="#ff3b3b", linewidths=0.6, extent=ex)
+        ax.contour(mask[::-1], [0.5], colors="white", linewidths=0.6, linestyles="--", extent=ex)
         ax.set_title(f"{d}: {a:.0f} km² of water", fontsize=11)
         ax.set_xticks([]); ax.set_yticks([])
-    fig.suptitle(f"{site['name']}: lowest and highest clear date, same colour stretch", x=0.01, ha="left")
+    fig.suptitle(f"{site['name']}: lowest and highest clear date, same colour stretch. "
+                 "Red: measured waterline. White dashes: analysis outline.", x=0.01, ha="left", fontsize=11)
     fig.tight_layout()
-    fig.savefig(OUT / f"04_{site['id']}_low_high.png", dpi=110)
+    save_small(fig, OUT / f"04_{site['id']}_low_high.png")
+
+
+def save_small(fig, path, dpi=100):
+    """Photo-like figures: save as a 256-colour PNG, about a quarter of the size."""
+    from io import BytesIO
+    from PIL import Image
+    buf = BytesIO()
+    fig.savefig(buf, dpi=dpi, format="png")
     plt.close(fig)
+    Image.open(buf).convert("RGB").quantize(256, method=Image.Quantize.MEDIANCUT).save(path, optimize=True)
 
 
 def main():

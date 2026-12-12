@@ -1,6 +1,6 @@
-# Gwadar GEOINT: open-source change assessment
+# Pakistan infrastructure GEOINT: open-source change assessment
 
-A self-learning GIS project. It uses free Sentinel-2 imagery (10 m) and public reporting to assess how critical infrastructure around Gwadar, Pakistan, changed between Nov 2024 and Nov 2026. The results are written up intelligence-report style: key judgements, confidence levels, guesses marked, limits stated.
+A self-learning GIS project. It uses free Sentinel-2 imagery (10 m) and public reporting to assess how critical infrastructure in Pakistan changed between Nov 2024 and Nov 2026. It started with Gwadar and the Makran coast, and now also covers the Tarbela and Mangla reservoirs. The results are written up intelligence-report style: key judgements, confidence levels, guesses marked, limits stated.
 
 The findings are published as a static website (see [Website](#website)).
 
@@ -12,6 +12,7 @@ The findings are published as a static website (see [Website](#website)).
 | [`change-detection/`](change-detection/) | Did Gwadar port grow or change? | [FINDINGS](change-detection/FINDINGS.md) |
 | [`naval-facilities/`](naval-facilities/) | What changed at publicly reported naval sites (Koh-e-Batil / PNS Akram, Jiwani)? | [FINDINGS](naval-facilities/FINDINGS.md) |
 | [`military-facilities/`](military-facilities/) | What do open sources support about military facilities, and were warships at the main quay in May 2025? | [FINDINGS](military-facilities/FINDINGS.md) |
+| [`reservoirs/`](reservoirs/) | How much water surface did Tarbela and Mangla hold on every clear date (~420 passes, two reservoirs, six tiles)? | [FINDINGS](reservoirs/FINDINGS.md) |
 | [`infrastructure-assessment/`](infrastructure-assessment/) | Did the port, airports and roads change, how busy is the port (vessel index over ~350 passes), and where are the chokepoints? | [Report](infrastructure-assessment/report/index.html) |
 
 Each folder's README explains every step simply. Its FINDINGS.md is the report.
@@ -36,6 +37,12 @@ python military-facilities\may2025_quay_zoom.py
 python military-facilities\may2025_compare.py
 python military-facilities\may2025_alongside.py
 ```
+
+The reservoir study has its own steps (it downloads about 1 GB); see [`reservoirs/README.md`](reservoirs/README.md).
+
+## Adding sites
+
+New studies read their sites from [`config/sites.json`](config/sites.json): Sentinel-2 tiles, a lon/lat box, and for reservoirs a seed point on the lake and a zone below the dam to leave out. The shared code in [`src/pakgeoint/`](src/pakgeoint/) lists scenes straight from the public AWS bucket and reads a box from one or several tiles onto a single grid, so a site that straddles tile edges works like any other. Adding another reservoir means adding an entry to the config, with no code changes. The Gwadar studies predate the config and keep their own settings.
 
 No account or API key is needed. Imagery comes from the public Earth Search STAC catalogue on AWS. The downloaded GeoTIFFs are not committed; the scripts re-create them. The figures and tables in each `output/` folder are committed, so the website builds without downloading anything.
 

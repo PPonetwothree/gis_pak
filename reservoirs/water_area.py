@@ -9,7 +9,12 @@ For each cached date:
    as cloud, cloud shadow, cirrus, saturated or no data. If more than 1% of the
    outline is affected, the date is dropped, because a hidden patch of reservoir
    would read as "no water".
-3. Water = MNDWI > 0. Specks smaller than 1 ha (25 pixels) are dropped as noise.
+3. Water = MNDWI above a threshold chosen for that date by Otsu's method: the
+   cut that best splits the outline's pixels into two groups (lake and shore).
+   A fixed cut at 0 failed on hazy or glinting days, when the whole lake's
+   MNDWI sinks towards zero (Sep 2025 read 30 km2 too low). The threshold is
+   kept between -0.20 and +0.30 and written to the table so odd dates show.
+   Specks smaller than 1 ha (25 pixels) are dropped as noise.
 4. Area = water pixels x 400 m2 (20 m pixels).
 
 It also counts, for every pixel, how often it was water on clear dates. Pixels
@@ -47,8 +52,20 @@ def outline_mask(site, shape, transform, crs):
     return rasterize([(geom, 1)], out_shape=shape, transform=transform, fill=0, dtype="uint8").astype(bool)
 
 
-def water_of(mndwi):
-    water = mndwi > 0
+def otsu(values):
+    """Otsu threshold of int8 MNDWI values (x100)."""
+    hist = np.bincount(values.astype(int).ravel() + 128, minlength=256).astype(float)
+    x = np.arange(256) - 128
+    w0 = np.cumsum(hist)
+    w1 = w0[-1] - w0
+    m0 = np.cumsum(hist * x)
+    with np.errstate(all="ignore"):
+        between = (m0 / w0 - (m0[-1] - m0) / w1) ** 2 * w0 * w1
+    return int(np.clip(x[np.nanargmax(between)], -20, 30))
+
+
+def water_of(mndwi, threshold=0):
+    water = mndwi > threshold
     lab, n = ndimage.label(water)
     if n:
         sizes = np.bincount(lab.ravel())
@@ -70,12 +87,14 @@ def main():
                 freq = np.zeros(mask.shape, "uint16")
             bad = np.isin(d["scl"], s2.SCL_BAD) & mask
             bad_frac = bad.sum() / mask.sum()
-            water = water_of(d["mndwi"]) & mask
             ok = bad_frac <= MAX_BAD
+            t = otsu(d["mndwi"][mask & ~bad]) if ok else 0
+            water = water_of(d["mndwi"], t) & mask
             if ok:
                 freq += water
                 n_clear += 1
             rows.append({"date": f.stem, "bad_pct": round(100 * bad_frac, 2), "used": int(ok),
+                         "threshold": t / 100,
                          "water_km2": round(water.sum() * PIXEL_KM2, 2)})
         with open(HERE / "output" / f"water_area_{site['id']}.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0]))
