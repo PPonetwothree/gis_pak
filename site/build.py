@@ -80,6 +80,21 @@ STUDIES = [
             ("may2025_berth_all_dates.png", "Wider view on every date, with cloud cover over the box."),
         ],
     ),
+    dict(
+        slug="reservoirs", folder="reservoirs",
+        title="Tarbela and Mangla reservoirs",
+        kicker="Study 4 · Water infrastructure",
+        summary="How much water surface the two largest reservoirs held on every clear "
+                "date, Nov 2024 to Nov 2026, from ~420 Sentinel-2 passes.",
+        gallery=[
+            ("01_water_area.png", "Water surface on every clear date. Grey bands: June to September."),
+            ("02_monthly_compare.png", "Monthly median water surface, 2025 against 2026."),
+            ("04_mangla_low_high.png", "Mangla on its lowest (Mar 2025) and highest (Oct 2025) clear date, with the measured waterline."),
+            ("04_tarbela_low_high.png", "Tarbela on its lowest (Apr 2025) and a near-highest clear date. Sediment flats exposed upstream in April."),
+            ("03_mangla_frequency.png", "Mangla: how often each pixel was water. The drawdown zone is large."),
+            ("03_tarbela_frequency.png", "Tarbela: how often each pixel was water."),
+        ],
+    ),
 ]
 
 # ---------------------------------------------------------------------------
@@ -89,6 +104,8 @@ BOXES = [
     ("Gwadar clips (studies 1 and 2)", [62.28, 25.08, 62.40, 25.16], "port"),
     ("Jiwani clips (study 2)", [61.68, 25.00, 61.86, 25.11], "naval"),
     ("May 2025 quay series (study 3)", [62.325, 25.100, 62.355, 25.122], "military"),
+    ("Tarbela reservoir (study 4)", [72.66, 34.00, 73.02, 34.52], "reservoir"),
+    ("Mangla reservoir (study 4)", [73.48, 33.04, 73.92, 33.46], "reservoir"),
 ]
 SITES = [
     # study, label, lat, lon, note
@@ -107,6 +124,8 @@ SITES = [
     ("naval", "J3 · inland stream bed", 25.0590, 61.8020, "Vegetation fading, natural. High."),
     ("naval", "J5 · town beach", 25.0520, 61.7420, "Small boats on several dates."),
     ("military", "Main quay, May 2025", 25.1118, 62.3420, "3 to 4 ship-length objects on 13 May 2025. Moderate."),
+    ("reservoir", "Tarbela Dam", 34.090, 72.698, "Water surface 104 km² (Apr 2025) to 230 km² (Sep 2025). 167 km² on 25 Nov 2026, against 197 km² a year earlier. High."),
+    ("reservoir", "Mangla Dam", 33.142, 73.640, "Water surface 45 km² (Mar 2025) to 308 km² (Oct 2025). 201 km² on 25 Nov 2026, against 282 km² a year earlier. High."),
 ]
 
 BOTTOM_LINE = """
@@ -116,6 +135,8 @@ BOTTOM_LINE = """
   <li><b>Ship-sized objects crowded the main quay on 13 May 2025</b>, three days after public reports of warships sheltering there. They are consistent with that report, but 10 m pixels cannot say what the ships were. <span class="conf mod">Moderate</span></li>
   <li><b>Small works at naval sites:</b> the jetty on the north side of Koh-e-Batil was resurfaced or widened in two stages. At Jiwani, two areas of ground were cleared, but no source links them to the navy. <span class="conf mod">Moderate</span></li>
   <li><b>Army facilities at Gwadar are named in public sources but not located</b>, so they were deliberately not searched for in imagery.</li>
+  <li><b>Tarbela and Mangla were far lower in spring 2025 than in spring 2026.</b> Mangla shrank to 45 km² of water surface in March 2025, a seventh of its October peak. <span class="conf high">High</span></li>
+  <li><b>Both reservoirs began winter 2026–27 with less water surface than a year earlier</b> (25 Nov: Tarbela 167 against 197 km², Mangla 201 against 282 km²). Area is not volume, so what this means for storage is an inference. <span class="conf mod">Moderate</span></li>
 </ul>
 """
 
@@ -134,13 +155,13 @@ def page(title, body, active="", extra_head=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<meta name="description" content="Open-source satellite change assessment of infrastructure around Gwadar, Pakistan, Nov 2024 to Nov 2026, from free Sentinel-2 imagery.">
+<meta name="description" content="Open-source satellite change assessment of critical infrastructure in Pakistan (Gwadar, Tarbela, Mangla), Nov 2024 to Nov 2026, from free Sentinel-2 imagery.">
 <link rel="stylesheet" href="static/style.css?v={STAMP}">
 {extra_head}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html">Gwadar GEOINT</a>
+  <a class="brand" href="index.html">Pakistan infrastructure GEOINT</a>
   <nav>{nav}<a href="index.html#method"{" aria-current=page" if active == "method" else ""}>Method</a></nav>
 </header>
 <main>
@@ -217,7 +238,7 @@ def build_study(s):
     <p class="muted">Code: <a href="https://github.com/PPonetwothree/gis_pak/tree/main/{s['folder']}">{s['folder']}/</a> on GitHub.</p>
   </section>
 </article>"""
-    (OUT / f"{s['slug']}.html").write_text(page(f"{s['title']} · Gwadar GEOINT", body, s["slug"]), encoding="utf-8")
+    (OUT / f"{s['slug']}.html").write_text(page(f"{s['title']} · Pakistan infrastructure GEOINT", body, s["slug"]), encoding="utf-8")
 
 
 def build_index():
@@ -244,8 +265,8 @@ def build_index():
     body = f"""
 <section class="hero">
   <p class="kicker">Open-source change assessment · Nov 2024 to Nov 2026</p>
-  <h1>Critical infrastructure around Gwadar, Pakistan</h1>
-  <p class="lede">A self-learning GEOINT project: what free 10 m Sentinel-2 imagery and public reporting can honestly say about the port, naval sites and military activity on the Makran coast. Every judgement carries a confidence level, and guesses are marked.</p>
+  <h1>Critical infrastructure in Pakistan</h1>
+  <p class="lede">A self-learning GEOINT project: what free 10 m Sentinel-2 imagery and public reporting can honestly say about the port, naval sites and military activity on the Makran coast, and about the water stored behind the Tarbela and Mangla dams. Every judgement carries a confidence level, and guesses are marked.</p>
 </section>
 
 <section id="bottom-line">
@@ -276,9 +297,9 @@ def build_index():
   <h3>Confidence</h3>
   <p><span class="conf high">High</span> clear in several images and hard to explain any other way. <span class="conf mod">Moderate</span> clearly real, but what it <em>is</em> is an inference. <span class="conf low">Low</span> could be tide, light or haze.</p>
   <h3>Limits that apply everywhere</h3>
-  <p>10 m pixels cannot tell a ship from a barge, or a building from a container stack. Each image is one moment. There is no shortwave infrared, so new concrete and bright soil look alike. Nothing was checked on the ground.</p>
+  <p>10 m pixels cannot tell a ship from a barge, or a building from a container stack. Each image is one moment. The Gwadar studies use no shortwave infrared, so there new concrete and bright soil look alike (the reservoir study does use it, to map water). Nothing was checked on the ground.</p>
 </section>"""
-    (OUT / "index.html").write_text(page("Gwadar GEOINT · open-source change assessment", body, "", leaflet), encoding="utf-8")
+    (OUT / "index.html").write_text(page("Pakistan infrastructure GEOINT · open-source change assessment", body, "", leaflet), encoding="utf-8")
 
 
 def main():

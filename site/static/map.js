@@ -1,7 +1,7 @@
 // Overview map: study boxes and sites from sites.geojson (written by build.py).
 (function () {
-  var COLORS = { port: "#1f77b4", naval: "#d62728", military: "#9467bd" };
-  var LINKS = { port: "port.html", naval: "naval.html", military: "military.html" };
+  var COLORS = { port: "#1f77b4", naval: "#d62728", military: "#9467bd", reservoir: "#17becf" };
+  var LINKS = { port: "port.html", naval: "naval.html", military: "military.html", reservoir: "reservoirs.html" };
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -12,7 +12,7 @@
   function init() {
     var el = document.getElementById("map");
     if (!el || typeof L === "undefined") return;
-    var map = L.map(el, { scrollWheelZoom: false }).setView([25.08, 62.05], 9);
+    var map = L.map(el, { scrollWheelZoom: false }).setView([29.5, 68.0], 5);
 
     var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18, attribution: "&copy; OpenStreetMap contributors"
@@ -58,7 +58,7 @@
       d.style.cssText = "background:rgba(255,255,255,.9);color:#222;padding:6px 8px;border-radius:6px;font:12px system-ui";
       d.innerHTML = Object.keys(COLORS).map(function (k) {
         return '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' +
-          COLORS[k] + ';margin-right:4px"></span>' + { port: "Port", naval: "Naval", military: "Military" }[k];
+          COLORS[k] + ';margin-right:4px"></span>' + { port: "Port", naval: "Naval", military: "Military", reservoir: "Reservoir" }[k];
       }).join("&nbsp;&nbsp;");
       return d;
     };
