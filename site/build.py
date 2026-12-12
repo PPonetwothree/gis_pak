@@ -95,6 +95,22 @@ STUDIES = [
             ("03_tarbela_frequency.png", "Tarbela: how often each pixel was water."),
         ],
     ),
+    dict(
+        slug="thar", folder="thar-coal",
+        title="Thar coalfield and rail link",
+        kicker="Study 5 · Energy infrastructure",
+        summary="How fast the two open-pit lignite mines grew through three monsoons, "
+                "and when earthworks appeared along each kilometre of the new coal railway.",
+        gallery=[
+            ("01_overview.png", "The coalfield in November 2026: both mines and the traced rail line to Chhor."),
+            ("02_mine_footprints.png", "Each mine in Nov 2024 and Nov 2026, with the bare outline after each monsoon."),
+            ("03_mine_area.png", "Bare area each year and cumulative footprint: about +25% at both mines."),
+            ("07_rail_chips.png", "Close-ups along the line: untouched dunes in Nov 2024, a continuous formation in Nov 2026."),
+            ("06_rail_progress.png", "Kilometres of line with lasting earthworks, month by month."),
+            ("05_rail_map.png", "The traced line, coloured by when earthworks first appeared."),
+            ("04_monsoon_greenness.png", "Greenness through each monsoon: the mines stay bare, and 2026 was dry."),
+        ],
+    ),
 ]
 
 # ---------------------------------------------------------------------------
@@ -106,6 +122,12 @@ BOXES = [
     ("May 2025 quay series (study 3)", [62.325, 25.100, 62.355, 25.122], "military"),
     ("Tarbela reservoir (study 4)", [72.66, 34.00, 73.02, 34.52], "reservoir"),
     ("Mangla reservoir (study 4)", [73.48, 33.04, 73.92, 33.46], "reservoir"),
+    ("Thar Block II mine (study 5)", [70.34, 24.72, 70.45, 24.84], "energy"),
+    ("Thar Block I mine (study 5)", [70.25, 24.62, 70.37, 24.73], "energy"),
+]
+LINES = [
+    # label, site id in config/sites.json whose centreline to draw, study
+    ("Thar coal rail link, traced (study 5)", "thar-rail-link", "energy"),
 ]
 SITES = [
     # study, label, lat, lon, note
@@ -126,6 +148,9 @@ SITES = [
     ("military", "Main quay, May 2025", 25.1118, 62.3420, "3 to 4 ship-length objects on 13 May 2025. Moderate."),
     ("reservoir", "Tarbela Dam", 34.090, 72.698, "Water surface 104 km² (Apr 2025) to 230 km² (Sep 2025). 167 km² on 25 Nov 2026, against 197 km² a year earlier. High."),
     ("reservoir", "Mangla Dam", 33.142, 73.640, "Water surface 45 km² (Mar 2025) to 308 km² (Oct 2025). 201 km² on 25 Nov 2026, against 282 km² a year earlier. High."),
+    ("energy", "Thar Block II mine", 24.7756, 70.3982, "Cumulative footprint 1,322 ha (2024) to 1,640 ha (2026), +24%. Growing south-west. High."),
+    ("energy", "Thar Block I mine (identification moderate)", 24.670, 70.315, "Cumulative footprint 1,284 ha (2024) to 1,618 ha (2026), +26%. Growing east and north-east. High."),
+    ("energy", "Rail link, Chhor end", 25.535, 69.800, "117 km traced from the mines. Earthworks on 19 km in Nov 2024, 116 km by Nov 2026. Rails not visible at 10 m."),
 ]
 
 BOTTOM_LINE = """
@@ -137,6 +162,8 @@ BOTTOM_LINE = """
   <li><b>Army facilities at Gwadar are named in public sources but not located</b>, so they were deliberately not searched for in imagery.</li>
   <li><b>Tarbela and Mangla were far lower in spring 2025 than in spring 2026.</b> Mangla shrank to 45 km² of water surface in March 2025, a seventh of its October peak. <span class="conf high">High</span></li>
   <li><b>Both reservoirs began winter 2026–27 with less water surface than a year earlier</b> (25 Nov: Tarbela 167 against 197 km², Mangla 201 against 282 km²). Area is not volume, so what this means for storage is an inference. <span class="conf mod">Moderate</span></li>
+  <li><b>Both Thar open-pit coal mines grew by about a quarter in two years</b>, each by roughly 320–330 ha of newly opened ground between the 2024 and 2026 monsoons. <span class="conf high">High</span></li>
+  <li><b>The Thar coal rail link's earthworks now run its whole traced length</b> (116 of 117 km by Nov 2026, against about 19 km in Nov 2024). Whether track is laid cannot be seen at 10 m. <span class="conf high">High</span></li>
 </ul>
 """
 
@@ -184,7 +211,11 @@ def render_md(text, study):
     # README.md is rendered on the same page, under #method
     text = re.sub(r"\[[^\]]*\]\(README\.md\)", "[How it was done](#method)", text)
     text = text.replace("](FINDINGS.md)", "](#findings)")
-    out = markdown.markdown(text, extensions=["tables", "sane_lists", "fenced_code"])
+    # links out of the study folder: another study's report -> its page, anything else -> GitHub
+    for s in STUDIES:
+        text = text.replace(f"](../{s['folder']}/FINDINGS.md)", f"]({s['slug']}.html)")
+    text = re.sub(r"\]\(\.\./([^)]+)\)", r"](https://github.com/PPonetwothree/gis_pak/blob/main/\1)", text)
+    out =markdown.markdown(text, extensions=["tables", "sane_lists", "fenced_code"])
     # confidence words -> small coloured tags (only inside parentheses/italics)
     out = re.sub(r"\((High|Moderate|Low)\)", lambda m: f'<span class="conf {m.group(1)[:4].lower()}">{m.group(1)}</span>', out)
     out = out.replace('class="conf mode"', 'class="conf mod"')
@@ -256,6 +287,10 @@ def build_index():
     for study, label, lat, lon, note in SITES:
         geo["features"].append({"type": "Feature", "properties": {"name": label, "study": study, "note": note, "kind": "site"},
                                 "geometry": {"type": "Point", "coordinates": [lon, lat]}})
+    cfg = {x["id"]: x for x in json.loads((ROOT / "config" / "sites.json").read_text(encoding="utf-8"))["sites"]}
+    for name, site_id, study in LINES:
+        geo["features"].append({"type": "Feature", "properties": {"name": name, "study": study, "kind": "line"},
+                                "geometry": {"type": "LineString", "coordinates": cfg[site_id]["centreline"]}})
     (OUT / "sites.geojson").write_text(json.dumps(geo, indent=1), encoding="utf-8")
 
     VERSION = BUILD_STAMP
@@ -266,7 +301,7 @@ def build_index():
 <section class="hero">
   <p class="kicker">Open-source change assessment · Nov 2024 to Nov 2026</p>
   <h1>Critical infrastructure in Pakistan</h1>
-  <p class="lede">A self-learning GEOINT project: what free 10 m Sentinel-2 imagery and public reporting can honestly say about the port, naval sites and military activity on the Makran coast, and about the water stored behind the Tarbela and Mangla dams. Every judgement carries a confidence level, and guesses are marked.</p>
+  <p class="lede">A self-learning GEOINT project: what free 10 m Sentinel-2 imagery and public reporting can honestly say about the port, naval sites and military activity on the Makran coast, about the water stored behind the Tarbela and Mangla dams, and about the Thar coal mines and their new railway. Every judgement carries a confidence level, and guesses are marked.</p>
 </section>
 
 <section id="bottom-line">
