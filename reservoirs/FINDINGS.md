@@ -1,6 +1,6 @@
 # Tarbela and Mangla reservoirs: water surface, Nov 2024 to Nov 2026
 
-**Sources:** free Sentinel-2 L2A imagery (green and shortwave-infrared bands, used at 20 m) and public reporting (listed at the end). Tarbela: 201 passes over tiles 43SBT, 43SCT, 43SBU and 43SCU, of which 54 were clear over the reservoir. Mangla: 217 passes over 43SCS and 43SCT, 55 clear.
+**Sources:** free Sentinel-2 L2A imagery (green and shortwave-infrared bands, used at 20 m) and public reporting (listed at the end). Tarbela: 201 passes over tiles 43SBT, 43SCT, 43SBU and 43SCU, of which 54 were clear over the reservoir. Mangla: 220 passes over 43SCS and 43SCT, 65 clear. Tiles are stitched only within one satellite pass.
 **Method:** a water index (MNDWI) with a threshold fitted to each date, measured inside an outline of each reservoir drawn from the imagery itself. Details in [README.md](README.md).
 **Prepared:** 2026-12-12. Self-learning exercise from open data. Nothing here was checked on the ground or against official reservoir levels.
 
@@ -15,7 +15,7 @@ This study measures **water surface area** only. Area is not volume: a reservoir
 3. **Peak extent was similar at Tarbela in both years but smaller at Mangla in 2026.** Tarbela reached 230 km² (2025-09-06) and 229 km² (2026-08-27). Mangla reached 308 km² (2025-10-21) but only 279 km² in 2026 (2026-09-16). *(High for the areas. Moderate that Mangla filled less in 2026.)*
 4. **Both reservoirs started winter 2026–27 with less water surface than a year earlier.** On 25 November 2026 Tarbela held 167 km² against 197 km² a year before, and Mangla 201 km² against 282 km² (table below). Mangla's drawdown in 2026 also began about a month earlier, in mid-September rather than late October. *(High for the areas. Moderate for what this means for storage.)*
 5. **At low water, wide flats of sediment are exposed in upper Tarbela.** In April 2025 the reservoir upstream of about 34.15 N was a grey plain with a narrow river channel across it ([04_tarbela_low_high.png](output/04_tarbela_low_high.png)). *(High that flats are exposed.)* This fits public accounts of a sediment delta advancing towards the dam. *(Guess: the flats are that delta. Its size or growth was not measured here.)*
-6. **Mangla's level swings across a much larger area than Tarbela's.** Mangla has 245 km² that is flooded only sometimes, the **drawdown zone**, against 65 km² that is water on at least 95% of clear dates. Tarbela has 107 km² of drawdown zone and 125 km² that is almost always water. Mangla is a broad, shallow-sided basin, so a small change in level floods or bares a lot of land. *(High.)*
+6. **Mangla's level swings across a much larger area than Tarbela's.** Mangla has 243 km² that is flooded only sometimes, the **drawdown zone**, against 66 km² that is water on at least 95% of clear dates. Tarbela has 107 km² of drawdown zone and 125 km² that is almost always water. Mangla is a broad, shallow-sided basin, so a small change in level floods or bares a lot of land. *(High.)*
 
 Water surface on the same day each year:
 
@@ -30,11 +30,11 @@ Every clear date is in [water_area_tarbela.csv](output/water_area_tarbela.csv) a
 
 | | Tarbela | Mangla |
 |---|---|---|
-| Passes / clear over the reservoir | 201 / 54 | 217 / 55 |
+| Passes / clear over the reservoir | 201 / 54 | 220 / 65 |
 | Smallest water surface seen | 104 km² (2025-04-14) | 45 km² (2025-03-20) |
 | Largest water surface seen | 230 km² (2025-09-06) | 308 km² (2025-10-21) |
-| Water on ≥95% of clear dates | 125 km² | 65 km² |
-| Drawdown zone (water on 5–95% of dates) | 107 km² | 245 km² |
+| Water on ≥95% of clear dates | 125 km² | 66 km² |
+| Drawdown zone (water on 5–95% of dates) | 107 km² | 243 km² |
 | Months with no clear date | Jan–Mar 2025, Jul 2025, Mar 2026 | Jul–Aug 2025, Mar 2026, Jul 2026 |
 
 ## Limits

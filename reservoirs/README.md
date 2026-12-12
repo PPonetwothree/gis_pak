@@ -68,6 +68,11 @@ there, with no code changes.
 - **A site on a tile corner needs stitching.** Tarbela's eastern arm is cut off
   in any single tile. Some passes cover only part of the site (the edge of the orbit's
   swath); they are rejected by the "at most 1% missing" rule rather than up front.
+- **Stitch tiles from one pass only.** Two satellites can image neighbouring
+  tiles on the same day, at different times and under different cloud. The first
+  version grouped tiles by date alone and stitched 15 such mixed pairs at Mangla
+  (none passed the cloud check, so no result changed). Tiles are now grouped by
+  date and spacecraft; unmixing them recovered 10 more clear Mangla dates.
 - **Check cloud over the thing you measure, not the whole tile.** Tile cloud cover
   of 40% can still mean a perfectly clear lake, and 5% can sit right on it.
 - **Fixed thresholds break on hazy days.** The first version showed Tarbela

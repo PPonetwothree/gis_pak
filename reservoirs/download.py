@@ -18,7 +18,7 @@ Tarbela lies on four tiles; read_box stitches them onto one grid.
 
 Usage:   python reservoirs/download.py [site ...]     (default: every reservoir)
 Output:  reservoirs/data/raw/<site>/<date>.npz  (git-ignored, ~1-3 MB each)
-         mndwi (int8, x100), scl (uint8), transform, crs
+         mndwi (int8, x100), scl (uint8), transform, crs, prefixes (the scenes used)
 """
 import csv
 import sys
@@ -37,7 +37,9 @@ RES = 20
 def fetch(site, row):
     dst = HERE / "data" / "raw" / site["id"] / f"{row['date']}.npz"
     if dst.exists():
-        return dst, "cached"
+        with np.load(dst) as old:   # re-fetch if the scene list now names other scenes
+            if "prefixes" in old and str(old["prefixes"]) == row["prefixes"]:
+                return dst, "cached"
     bands, transform, crs = s2.read_box(row["prefixes"].split(";"), ["B03", "B11", "SCL"],
                                         tuple(site["bbox"]), RES, crs="EPSG:32643")
     g, sw = bands["B03"].astype("float32"), bands["B11"].astype("float32")
@@ -46,7 +48,7 @@ def fetch(site, row):
     dst.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(dst, mndwi=np.round(mndwi * 100).astype("int8"),
                         scl=bands["SCL"].astype("uint8"),
-                        transform=np.array(transform)[:6], crs=crs)
+                        transform=np.array(transform)[:6], crs=crs, prefixes=row["prefixes"])
     return dst, "new"
 
 
