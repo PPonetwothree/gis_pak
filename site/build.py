@@ -134,13 +134,13 @@ def page(title, body, active="", extra_head=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<meta name="description" content="Open-source satellite change assessment of infrastructure around Gwadar, Pakistan, Nov 2024 to Nov 2026, from free Sentinel-2 imagery.">
+<meta name="description" content="Open-source satellite change assessment of critical infrastructure in Pakistan (Gwadar, Tarbela, Mangla), Nov 2024 to Nov 2026, from free Sentinel-2 imagery.">
 <link rel="stylesheet" href="static/style.css?v={STAMP}">
 {extra_head}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html">Gwadar GEOINT</a>
+  <a class="brand" href="index.html">Pakistan infrastructure GEOINT</a>
   <nav>{nav}<a href="index.html#method"{" aria-current=page" if active == "method" else ""}>Method</a></nav>
 </header>
 <main>
@@ -217,7 +217,7 @@ def build_study(s):
     <p class="muted">Code: <a href="https://github.com/PPonetwothree/gis_pak/tree/main/{s['folder']}">{s['folder']}/</a> on GitHub.</p>
   </section>
 </article>"""
-    (OUT / f"{s['slug']}.html").write_text(page(f"{s['title']} · Gwadar GEOINT", body, s["slug"]), encoding="utf-8")
+    (OUT / f"{s['slug']}.html").write_text(page(f"{s['title']} · Pakistan infrastructure GEOINT", body, s["slug"]), encoding="utf-8")
 
 
 def build_index():
@@ -244,8 +244,8 @@ def build_index():
     body = f"""
 <section class="hero">
   <p class="kicker">Open-source change assessment · Nov 2024 to Nov 2026</p>
-  <h1>Critical infrastructure around Gwadar, Pakistan</h1>
-  <p class="lede">A self-learning GEOINT project: what free 10 m Sentinel-2 imagery and public reporting can honestly say about the port, naval sites and military activity on the Makran coast. Every judgement carries a confidence level, and guesses are marked.</p>
+  <h1>Critical infrastructure in Pakistan</h1>
+  <p class="lede">A self-learning GEOINT project: what free 10 m Sentinel-2 imagery and public reporting can honestly say about the port, naval sites and military activity on the Makran coast, and about the water stored behind the Tarbela and Mangla dams. Every judgement carries a confidence level, and guesses are marked.</p>
 </section>
 
 <section id="bottom-line">
@@ -276,9 +276,9 @@ def build_index():
   <h3>Confidence</h3>
   <p><span class="conf high">High</span> clear in several images and hard to explain any other way. <span class="conf mod">Moderate</span> clearly real, but what it <em>is</em> is an inference. <span class="conf low">Low</span> could be tide, light or haze.</p>
   <h3>Limits that apply everywhere</h3>
-  <p>10 m pixels cannot tell a ship from a barge, or a building from a container stack. Each image is one moment. There is no shortwave infrared, so new concrete and bright soil look alike. Nothing was checked on the ground.</p>
+  <p>10 m pixels cannot tell a ship from a barge, or a building from a container stack. Each image is one moment. The Gwadar studies use no shortwave infrared, so there new concrete and bright soil look alike (the reservoir study does use it, to map water). Nothing was checked on the ground.</p>
 </section>"""
-    (OUT / "index.html").write_text(page("Gwadar GEOINT · open-source change assessment", body, "", leaflet), encoding="utf-8")
+    (OUT / "index.html").write_text(page("Pakistan infrastructure GEOINT · open-source change assessment", body, "", leaflet), encoding="utf-8")
 
 
 def main():

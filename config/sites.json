@@ -1,0 +1,33 @@
+{
+ "about": "One entry per site. Locations come from public reporting (see sources). tiles = Sentinel-2 MGRS tiles covering bbox. bbox = [west, south, east, north]. outline = polygon (lon, lat) the analysis is limited to.",
+ "sites": [
+  {
+   "id": "tarbela",
+   "name": "Tarbela Dam and reservoir",
+   "category": "reservoir",
+   "river": "Indus",
+   "dam": [72.698, 34.090],
+   "tiles": ["43SBT", "43SCT", "43SBU", "43SCU"],
+   "bbox": [72.66, 34.00, 73.02, 34.52],
+   "outline": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tarbela_Dam",
+    "https://www.wapda.gov.pk/"
+   ]
+  },
+  {
+   "id": "mangla",
+   "name": "Mangla Dam and reservoir",
+   "category": "reservoir",
+   "river": "Jhelum",
+   "dam": [73.640, 33.142],
+   "tiles": ["43SCS", "43SCT"],
+   "bbox": [73.48, 33.04, 73.92, 33.46],
+   "outline": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mangla_Dam",
+    "https://www.wapda.gov.pk/"
+   ]
+  }
+ ]
+}

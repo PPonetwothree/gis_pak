@@ -21,3 +21,4 @@ _site/
 # Local Python environment
 .venv/
 /output/
+reservoirs/data/raw/
