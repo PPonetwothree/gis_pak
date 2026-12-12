@@ -71,6 +71,7 @@ def _meta(prefix: str) -> dict | None:
         return None
     return {
         "scene_id": sid,
+        "spacecraft": sid[:3],          # S2A, S2B or S2C
         "datetime": p["datetime"],
         "date": p["datetime"][:10],
         "cloud_cover": p.get("eo:cloud_cover"),
@@ -89,9 +90,11 @@ def list_scenes(tile: str, start: date, end: date, workers: int = 16) -> list[di
         rows = [r for r in ex.map(_meta, prefixes) if r]
     rows = [dict(r, tile=tile) for r in rows if start.isoformat() <= r["date"] <= end.isoformat()]
     # A pass is sometimes processed twice (…_0_L2A and …_1_L2A): keep the latest.
+    # Two satellites can image the same tile on the same day; those are separate
+    # passes, so the spacecraft is part of the key.
     best = {}
     for r in sorted(rows, key=lambda r: r["scene_id"]):
-        best[(r["tile"], r["date"])] = r
+        best[(r["tile"], r["date"], r["spacecraft"])] = r
     return sorted(best.values(), key=lambda r: r["date"])
 
 
