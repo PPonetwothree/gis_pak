@@ -1,5 +1,5 @@
 {
- "about": "One entry per site. Locations come from public reporting (see sources). tiles = Sentinel-2 MGRS tiles covering bbox. bbox = [west, south, east, north]. seed = a point (lon, lat) on the reservoir. exclude = polygon (lon, lat) below the dam, kept out of the analysis. outline = polygon written by reservoirs/make_outline.py. Mines: seed = a point on the pit; bbox = mine plus surrounding desert (the desert sets each year's greenness baseline). Railway: route = rough centreline (lon, lat) traced by eye; centreline = route snapped to the earthworks by thar-coal/rail_trace.py.",
+ "about": "One entry per site. Locations come from public reporting (see sources). tiles = Sentinel-2 MGRS tiles covering bbox. bbox = [west, south, east, north]. seed = a point (lon, lat) on the reservoir. exclude = polygon (lon, lat) below the dam, kept out of the analysis. outline = polygon written by reservoirs/make_outline.py. Mines: seed = a point on the pit; bbox = mine plus surrounding desert (the desert sets each year's greenness baseline). Railway: route = rough centreline (lon, lat) traced by eye; centreline = route snapped to the earthworks by thar-coal/rail_trace.py. Dams under construction: seed = the published dam axis point; works = the zone analysed, within radius_m of the seed and below max_elev_m (Copernicus 30 m DEM), i.e. the valley floor and lower slopes.",
  "sites": [
   {
    "id": "tarbela",
@@ -2163,6 +2163,59 @@
     [69.79553, 25.5305],
     [69.79653, 25.53212],
     [69.79994, 25.53499]
+   ]
+  },
+  {
+   "id": "diamer-bhasha",
+   "name": "Diamer-Bhasha Dam (under construction)",
+   "category": "dam-construction",
+   "seed": [73.7392, 35.5195],
+   "tiles": [
+    "43SCV"
+   ],
+   "bbox": [
+    73.66,
+    35.47,
+    73.82,
+    35.57
+   ],
+   "works": {
+    "radius_m": 4000,
+    "max_elev_m": 1400
+   },
+   "identification": "Wikipedia coordinates for the dam; the works (camps, quarries, cut slopes, cofferdams) are visible around the Indus bend there",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Diamer-Bhasha_Dam",
+    "https://wapda.gov.pk/diamer-basha-dam/",
+    "https://dawn.com/news/1796803/indus-river-diversion-at-diamer-dam-site-to-be-completed-next-week",
+    "https://www.nation.com.pk/16-Feb-2026/rcc-works-main-dams-diamer-bhasha-dasu-commence-year"
+   ]
+  },
+  {
+   "id": "mohmand",
+   "name": "Mohmand Dam (under construction)",
+   "category": "dam-construction",
+   "seed": [71.533, 34.3532],
+   "tiles": [
+    "42SYC",
+    "42SYD"
+   ],
+   "bbox": [
+    71.48,
+    34.31,
+    71.59,
+    34.4
+   ],
+   "works": {
+    "radius_m": 3000,
+    "max_elev_m": 720
+   },
+   "identification": "Wikipedia coordinates for the dam on the Swat River, about 5 km upstream of Munda Headworks (WAPDA)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mohmand_Dam",
+    "https://wapda.gov.pk/?p=2097",
+    "https://www.brecorder.com/news/amp/40349836",
+    "https://www.energyupdate.com.pk/mohmand-dam-cost-soars-115-to-rs666-billion/"
    ]
   }
  ]

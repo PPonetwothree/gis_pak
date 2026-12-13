@@ -1,7 +1,7 @@
 // Overview map: study boxes and sites from sites.geojson (written by build.py).
 (function () {
-  var COLORS = { port: "#1f77b4", naval: "#d62728", military: "#9467bd", reservoir: "#17becf", energy: "#e6852e" };
-  var LINKS = { port: "port.html", naval: "naval.html", military: "military.html", reservoir: "reservoirs.html", energy: "thar.html" };
+  var COLORS = { port: "#1f77b4", naval: "#d62728", military: "#9467bd", reservoir: "#17becf", energy: "#e6852e", damworks: "#2ca02c" };
+  var LINKS = { port: "port.html", naval: "naval.html", military: "military.html", reservoir: "reservoirs.html", energy: "thar.html", damworks: "dams.html" };
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -59,7 +59,7 @@
       d.style.cssText = "background:rgba(255,255,255,.9);color:#222;padding:6px 8px;border-radius:6px;font:12px system-ui";
       d.innerHTML = Object.keys(COLORS).map(function (k) {
         return '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' +
-          COLORS[k] + ';margin-right:4px"></span>' + { port: "Port", naval: "Naval", military: "Military", reservoir: "Reservoir", energy: "Coal and rail" }[k];
+          COLORS[k] + ';margin-right:4px"></span>' + { port: "Port", naval: "Naval", military: "Military", reservoir: "Reservoir", energy: "Coal and rail", damworks: "Dam works" }[k];
       }).join("&nbsp;&nbsp;");
       return d;
     };

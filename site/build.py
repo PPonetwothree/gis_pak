@@ -111,6 +111,22 @@ STUDIES = [
             ("04_monsoon_greenness.png", "Greenness through each monsoon: the mines stay bare, and 2026 was dry."),
         ],
     ),
+    dict(
+        slug="dams", folder="dam-construction",
+        title="Diamer-Bhasha and Mohmand dams",
+        kicker="Study 6 · Dams under construction",
+        summary="Where the ground changed around two dams under construction, autumn 2024 to "
+                "autumn 2026, with shadows in steep valleys corrected using a terrain model.",
+        gallery=[
+            ("05_mohmand_patches.png", "Mohmand: the largest changed patches, the same autumn week in 2024, 2025 and 2026."),
+            ("02_mohmand_change.png", "Mohmand: ground that got brighter (red) or darker (blue) each year."),
+            ("04_mohmand_water.png", "Mohmand: the Swat's own channel across the dam site is dry every autumn."),
+            ("05_diamer-bhasha_patches.png", "Diamer-Bhasha: the largest changed patches. A is beside the Indus at the dam axis."),
+            ("02_diamer-bhasha_change.png", "Diamer-Bhasha: ground that changed each year."),
+            ("03_change_area.png", "Hectares changed per year at both dams, with the threshold range."),
+            ("01_diamer-bhasha_autumns.png", "Diamer-Bhasha: the same autumn week in three years."),
+        ],
+    ),
 ]
 
 # ---------------------------------------------------------------------------
@@ -124,6 +140,8 @@ BOXES = [
     ("Mangla reservoir (study 4)", [73.48, 33.04, 73.92, 33.46], "reservoir"),
     ("Thar Block II mine (study 5)", [70.34, 24.72, 70.45, 24.84], "energy"),
     ("Thar Block I mine (study 5)", [70.25, 24.62, 70.37, 24.73], "energy"),
+    ("Diamer-Bhasha works (study 6)", [73.66, 35.47, 73.82, 35.57], "damworks"),
+    ("Mohmand works (study 6)", [71.48, 34.31, 71.59, 34.40], "damworks"),
 ]
 LINES = [
     # label, site id in config/sites.json whose centreline to draw, study
@@ -151,6 +169,8 @@ SITES = [
     ("energy", "Thar Block II mine", 24.7756, 70.3982, "Cumulative footprint 1,322 ha (2024) to 1,640 ha (2026), +24%. Growing south-west. High."),
     ("energy", "Thar Block I mine (identification moderate)", 24.670, 70.315, "Cumulative footprint 1,284 ha (2024) to 1,618 ha (2026), +26%. Growing east and north-east. High."),
     ("energy", "Rail link, Chhor end", 25.535, 69.800, "117 km traced from the mines. Earthworks on 19 km in Nov 2024, 116 km by Nov 2026. Rails not visible at 10 m."),
+    ("damworks", "Diamer-Bhasha Dam (under construction)", 35.5195, 73.7392, "About 38 ha of ground changed in 2024-25 and 15 ha in 2025-26 around the works; largest change beside the Indus at the dam axis. Height not visible at 10 m. High that work went on."),
+    ("damworks", "Mohmand Dam (under construction)", 34.3532, 71.5330, "About 70 ha changed in 2024-25 and 39 ha in 2025-26: a new hillside cut, a growing borrow area, fill near the axis. The Swat's channel across the site is dry. High."),
 ]
 
 BOTTOM_LINE = """
@@ -164,6 +184,7 @@ BOTTOM_LINE = """
   <li><b>Both reservoirs began winter 2026–27 with less water surface than a year earlier</b> (25 Nov: Tarbela 167 against 197 km², Mangla 201 against 282 km²). Area is not volume, so what this means for storage is an inference. <span class="conf mod">Moderate</span></li>
   <li><b>Both Thar open-pit coal mines grew by about a quarter in two years</b>, each by roughly 320–330 ha of newly opened ground between the 2024 and 2026 monsoons. <span class="conf high">High</span></li>
   <li><b>The Thar coal rail link's earthworks now run its whole traced length</b> (116 of 117 km by Nov 2026, against about 19 km in Nov 2024). Whether track is laid cannot be seen at 10 m. <span class="conf high">High</span></li>
+  <li><b>Work went on at both Diamer-Bhasha and Mohmand dams in 2025 and 2026.</b> Ground around the works changed at 3 (Bhasha) to 16 times the rate of the natural ground nearby, and the Swat's own channel across the Mohmand site stayed dry. Less ground changed in the second year at both, which may mean building up rather than digging. <span class="conf high">High</span></li>
 </ul>
 """
 
@@ -301,7 +322,7 @@ def build_index():
 <section class="hero">
   <p class="kicker">Open-source change assessment · Nov 2024 to Nov 2026</p>
   <h1>Critical infrastructure in Pakistan</h1>
-  <p class="lede">A self-learning GEOINT project: what free 10 m Sentinel-2 imagery and public reporting can honestly say about the port, naval sites and military activity on the Makran coast, about the water stored behind the Tarbela and Mangla dams, and about the Thar coal mines and their new railway. Every judgement carries a confidence level, and guesses are marked.</p>
+  <p class="lede">A self-learning GEOINT project: what free 10 m Sentinel-2 imagery and public reporting can honestly say about the port, naval sites and military activity on the Makran coast, about the water stored behind the Tarbela and Mangla dams, about the Thar coal mines and their new railway, and about two big dams under construction. Every judgement carries a confidence level, and guesses are marked.</p>
 </section>
 
 <section id="bottom-line">
