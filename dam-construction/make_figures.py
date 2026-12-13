@@ -5,6 +5,7 @@
   03_change_area.png        hectares changed per year, both sites, at three thresholds
   04_<site>_water.png       how often each pixel was water, each autumn
   05_<site>_patches.png     close-ups of the largest changed patches (positions in patches_<site>.csv)
+  06_diamer-bhasha_light.png  one image pair compared three ways: why the terrain correction is needed
 
 Usage:   python dam-construction/make_figures.py     (after change.py and water.py)
 """
@@ -198,6 +199,29 @@ def fig_chips(site, works, pick, n=4):
         w.writerows(rows_out)
 
 
+def fig_light(site, rows):
+    """Why the terrain correction matters: one pair of images, compared three ways."""
+    import change
+    pairs = change.match_pairs(rows, 2024, 2025)
+    a, b = min(pairs, key=lambda p: abs(date.fromisoformat(p[0]["date"]).timetuple().tm_yday - 324))
+    allzone = np.ones_like(common.works_zone(site))
+    elev, _ = common.dem(site)
+    ba, bb = change.brightness(common.load(a)), change.brightness(common.load(b))
+    q = np.linspace(1, 99, 99)
+    plain = bb - ba
+    glob_ = np.interp(bb, np.percentile(bb, q), np.percentile(ba, q)) - ba
+    lit = change.residual(a, b, elev, allzone)
+    fig, axs = plt.subplots(1, 3, figsize=(18, 5.2))
+    for ax, img, title in zip(axs, (plain, glob_, lit), (
+            "1. Straight difference", "2. Whole image matched for haze", "3. Matched within groups lit at the same angle")):
+        ax.imshow(img, cmap="RdBu_r", vmin=-600, vmax=600)
+        ax.set_title(f"{title}\nspread of differences: {np.nanstd(img) / 100:.1f}% reflectance")
+        ax.set_xticks([]); ax.set_yticks([])
+    fig.suptitle(f"{site['name']}: {a['date']} against {b['date']}, same week of the year. Red = brighter, blue = darker. "
+                 "Most of panel 1 is light, not change.", x=0.01, ha="left", fontsize=11)
+    save_small(fig, OUT / f"06_{site['id']}_light.png", dpi=80)
+
+
 def main():
     for site in sites.load("dam-construction"):
         works = common.works_zone(site)
@@ -206,6 +230,8 @@ def main():
         fig_change(site, rows, works, pick)
         fig_water(site, rows, works, pick)
         fig_chips(site, works, pick)
+        if site["id"] == "diamer-bhasha":
+            fig_light(site, rows)
     fig_area()
     print("figures in", OUT)
 

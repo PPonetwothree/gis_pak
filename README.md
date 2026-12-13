@@ -17,7 +17,7 @@ The findings are published as a static website (see [Website](#website)).
 | [`dam-construction/`](dam-construction/) | Where did the ground change around the Diamer-Bhasha and Mohmand dams under construction, and where did the river run? | [FINDINGS](dam-construction/FINDINGS.md) |
 | [`infrastructure-assessment/`](infrastructure-assessment/) | Did the port, airports and roads change, how busy is the port (vessel index over ~350 passes), and where are the chokepoints? | [Report](infrastructure-assessment/report/index.html) |
 
-Each folder's README explains every step simply. Its FINDINGS.md is the report.
+Each folder's README explains every step simply. Its FINDINGS.md is the report. An overview article for the whole project, with figures, is in [`site/articles/two-years-from-orbit.md`](site/articles/two-years-from-orbit.md) and on the site as `article.html`.
 
 ## Run it
 

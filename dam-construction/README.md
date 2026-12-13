@@ -67,6 +67,7 @@ change that was really shadows moving. The method below is the fix.
 | `03_change_area.png` | Hectares changed per year at both sites, with threshold range |
 | `04_<site>_water.png` | How often each pixel was water, each autumn |
 | `05_<site>_patches.png` | The four largest changed patches, same week each year |
+| `06_diamer-bhasha_light.png` | One image pair compared three ways: why the terrain correction is needed |
 | `change_<site>.csv` | Per year: image pairs, noise, hectares brighter/darker at 2%, 3%, 4%, and the false-alarm rate |
 | `water_<site>.csv` | Per autumn: passes, water hectares in the works zone and within 500 m of the axis |
 | `patches_<site>.csv` | Position and size of the patches in figure 05 |

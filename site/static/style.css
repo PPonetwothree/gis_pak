@@ -101,6 +101,15 @@ h3 { font-size: 1.1rem; margin: 1.4em 0 0.4em; }
 
 .steps li { margin: 0.5em 0; }
 
+.card.feature { margin: 8px 0 32px; border-color: var(--accent); }
+.article > p, .article > ul, .article > ol, .article > h2, .article > hr { max-width: 46em; }
+.article > p:first-of-type + h1 { margin-top: 0.2em; }
+.article figure { margin: 28px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.article figure img { background: #fff; border-radius: 4px; }
+.article figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+.article h2 { margin-top: 1.8em; }
+.article > hr { margin-left: 0; }
+
 .report table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
 .tablewrap { overflow-x: auto; margin: 1em 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 .report th, .report td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
