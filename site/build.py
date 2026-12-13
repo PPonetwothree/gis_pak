@@ -129,6 +129,15 @@ STUDIES = [
     ),
 ]
 
+# Long-form articles (site/articles/*.md). Images point at figures/<study slug>/...,
+# which the studies publish; links to other pages use their .html names.
+ARTICLES = [
+    dict(slug="article", file="two-years-from-orbit.md", nav="Article",
+         kicker="Article · the whole project",
+         summary="Six studies, two years, free 10 m imagery: what it could say about a port, "
+                 "reservoirs, a coalfield, a railway and two dams, and what it couldn't."),
+]
+
 # ---------------------------------------------------------------------------
 # Map content: study boxes and sites (lat, lon from each FINDINGS.md).
 # ---------------------------------------------------------------------------
@@ -196,6 +205,9 @@ def page(title, body, active="", extra_head=""):
     nav = "".join(
         f'<a href="{s["slug"]}.html"{" aria-current=page" if s["slug"] == active else ""}>{html.escape(s["title"])}</a>'
         for s in STUDIES)
+    nav = "".join(
+        f'<a href="{a["slug"]}.html"{" aria-current=page" if a["slug"] == active else ""}>{html.escape(a["nav"])}</a>'
+        for a in ARTICLES) + nav
     STAMP = BUILD_STAMP
     return f"""<!doctype html>
 <html lang="en">
@@ -203,7 +215,7 @@ def page(title, body, active="", extra_head=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<meta name="description" content="Open-source satellite change assessment of critical infrastructure in Pakistan (Gwadar, Tarbela, Mangla), Nov 2024 to Nov 2026, from free Sentinel-2 imagery.">
+<meta name="description" content="Open-source satellite change assessment of critical infrastructure in Pakistan (Gwadar, Tarbela, Mangla, Thar, Diamer-Bhasha, Mohmand), Nov 2024 to Nov 2026, from free Sentinel-2 imagery.">
 <link rel="stylesheet" href="static/style.css?v={STAMP}">
 {extra_head}
 </head>
@@ -293,6 +305,28 @@ def build_study(s):
     (OUT / f"{s['slug']}.html").write_text(page(f"{s['title']} · Pakistan infrastructure GEOINT", body, s["slug"]), encoding="utf-8")
 
 
+def build_article(a):
+    """Markdown article -> page. A paragraph holding only an image becomes a figure
+    whose caption is the image's alt text."""
+    title, text = strip_h1((SRC / "articles" / a["file"]).read_text(encoding="utf-8"))
+    for img in re.findall(r"\]\((figures/[^)]+)\)", text):
+        if not (OUT / img).exists():
+            raise SystemExit(f"{a['file']}: image {img} is not published by any study")
+    out = markdown.markdown(text, extensions=["tables", "sane_lists"])
+    out = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)" ?/?></p>',
+                 lambda m: f'<figure><a href="{m.group(2)}"><img loading="lazy" src="{m.group(2)}" alt="{m.group(1)}"></a>'
+                           f'<figcaption>{m.group(1)}</figcaption></figure>', out)
+    out = re.sub(r"\((High|Moderate|Low)\)", lambda m: f'<span class="conf {m.group(1)[:4].lower()}">{m.group(1)}</span>', out)
+    out = out.replace('class="conf mode"', 'class="conf mod"')
+    body = f"""
+<article class="article report">
+  <p class="kicker">{html.escape(a["kicker"])}</p>
+  <h1>{html.escape(title)}</h1>
+  {out}
+</article>"""
+    (OUT / f"{a['slug']}.html").write_text(page(title, body, a["slug"]), encoding="utf-8")
+
+
 def build_index():
     cards = "".join(f"""
 <a class="card" href="{s['slug']}.html">
@@ -324,6 +358,13 @@ def build_index():
   <h1>Critical infrastructure in Pakistan</h1>
   <p class="lede">A self-learning GEOINT project: what free 10 m Sentinel-2 imagery and public reporting can honestly say about the port, naval sites and military activity on the Makran coast, about the water stored behind the Tarbela and Mangla dams, about the Thar coal mines and their new railway, and about two big dams under construction. Every judgement carries a confidence level, and guesses are marked.</p>
 </section>
+
+{"".join(f'''
+<a class="card feature" href="{a['slug']}.html">
+  <span class="kicker">{html.escape(a['kicker'])}</span>
+  <strong>{html.escape(strip_h1((SRC / "articles" / a["file"]).read_text(encoding="utf-8"))[0])}</strong>
+  <span>{html.escape(a['summary'])}</span>
+</a>''' for a in ARTICLES)}
 
 <section id="bottom-line">
   <h2>Bottom line</h2>
@@ -364,6 +405,8 @@ def main():
     shutil.copytree(SRC / "static", OUT / "static")
     for s in STUDIES:
         build_study(s)
+    for a in ARTICLES:
+        build_article(a)
     build_index()
     (OUT / ".nojekyll").write_text("")   # serve files as-is on GitHub Pages
     n = sum(1 for _ in OUT.rglob("*") if _.is_file())
