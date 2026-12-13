@@ -29,15 +29,9 @@ MAX_TILE_CLOUD = 60   # % of the whole tile; the per-reservoir check comes later
 def main():
     (HERE / "data").mkdir(exist_ok=True)
     for site in sites.load("reservoir"):
-        passes = {}   # (date, spacecraft) -> {tile: scene}
-        for tile in site["tiles"]:
-            rows = s2.list_scenes(tile, START, END)
-            print(f"{site['id']} {tile}: {len(rows)} scenes", file=sys.stderr)
-            for r in rows:
-                passes.setdefault((r["date"], r["spacecraft"]), {})[tile] = r
         by_date = {}
-        for (d, _), tiles in passes.items():
-            by_date.setdefault(d, []).append(tiles)
+        for p in s2.passes(site["tiles"], START, END):
+            by_date.setdefault(p["date"], []).append(p["scenes"])
         out = []
         for d, options in sorted(by_date.items()):
             tiles = min(options, key=lambda t: (-len(t), max(s["cloud_cover"] for s in t.values())))

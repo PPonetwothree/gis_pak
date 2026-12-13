@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import os
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
@@ -57,18 +58,34 @@ def _months(start: date, end: date):
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
 
 
+def _get(url: str, tries: int = 5) -> requests.Response:
+    """GET with retries and back-off; raises after the last try."""
+    for attempt in range(tries):
+        try:
+            r = requests.get(url, timeout=60)
+            if r.status_code == 404 or r.ok:
+                return r
+            r.raise_for_status()
+        except requests.RequestException as e:
+            if attempt == tries - 1:
+                raise RuntimeError(f"{url} failed {tries} times: {e}") from e
+            time.sleep(2 ** attempt)
+
+
 def _list_prefixes(prefix: str) -> list[str]:
-    r = requests.get(f"{BUCKET}/?list-type=2&delimiter=/&prefix={prefix}", timeout=60)
+    r = _get(f"{BUCKET}/?list-type=2&delimiter=/&prefix={prefix}")
     r.raise_for_status()
     return re.findall(r"<Prefix>([^<]+)</Prefix>", r.text)[1:]
 
 
 def _meta(prefix: str) -> dict | None:
+    """A scene's metadata. Network errors are retried, then raised: silently
+    skipping a scene would quietly change which tiles a pass has."""
     sid = prefix.rstrip("/").split("/")[-1]
-    try:
-        p = requests.get(f"{BUCKET}/{prefix}{sid}.json", timeout=60).json()["properties"]
-    except (requests.RequestException, ValueError, KeyError):
-        return None
+    r = _get(f"{BUCKET}/{prefix}{sid}.json")
+    if r.status_code == 404:
+        return None                  # listed folder without metadata: genuinely no scene
+    p = r.json()["properties"]
     return {
         "scene_id": sid,
         "spacecraft": sid[:3],          # S2A, S2B or S2C
@@ -96,6 +113,23 @@ def list_scenes(tile: str, start: date, end: date, workers: int = 16) -> list[di
     for r in sorted(rows, key=lambda r: r["scene_id"]):
         best[(r["tile"], r["date"], r["spacecraft"])] = r
     return sorted(best.values(), key=lambda r: r["date"])
+
+
+def passes(tiles: list[str], start: date, end: date) -> list[dict]:
+    """Group the scenes of several tiles into satellite passes.
+
+    One pass = one spacecraft on one date; its tiles were imaged within seconds of
+    each other and can be stitched. Scenes from different spacecraft are never
+    put in the same pass, even on the same day. Returns, oldest first:
+        {"date", "spacecraft", "scenes": {tile: scene}, "max_tile_cloud"}
+    """
+    out = {}
+    for tile in tiles:
+        for r in list_scenes(tile, start, end):
+            out.setdefault((r["date"], r["spacecraft"]), {})[tile] = r
+    return [{"date": d, "spacecraft": sc, "scenes": sc_tiles,
+             "max_tile_cloud": max(t["cloud_cover"] for t in sc_tiles.values())}
+            for (d, sc), sc_tiles in sorted(out.items())]
 
 
 def grid_for(bbox: tuple, crs: str, res: float):

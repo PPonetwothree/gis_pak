@@ -1,0 +1,7 @@
+site,monsoon,passes,median_clear_obs,desert_ndvi_p75,bare_threshold,bare_ha,cumulative_ha,new_since_last_ha,greened_since_last_ha
+thar-block-ii,2024,12,8,0.385,0.192,1322,1322,,
+thar-block-ii,2025,13,8,0.404,0.202,1480,1509,187,29
+thar-block-ii,2026,18,14,0.234,0.117,1328,1640,133,285
+thar-block-i,2024,12,8,0.348,0.174,1284,1284,,
+thar-block-i,2025,13,8,0.33,0.165,1412,1446,161,33
+thar-block-i,2026,18,14,0.218,0.109,1478,1618,176,110

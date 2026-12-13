@@ -23,3 +23,5 @@ _site/
 /output/
 reservoirs/data/raw/
 reservoirs/data/frequency_*.npz
+thar-coal/data/raw/
+thar-coal/data/*.npz
